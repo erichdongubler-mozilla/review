@@ -389,7 +389,7 @@ class Jujutsu(Repository):
 
     def is_worktree_clean(self) -> bool:
         """Check if the working tree is clean."""
-        check_call(["jj", "git", "export"])
+        check_call(["jj", "git", "export", "--quiet"])
         return True
 
     def check_node(self, node: str) -> str:
