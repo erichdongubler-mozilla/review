@@ -373,7 +373,10 @@ class Jujutsu(Repository):
 
     def get_current_node(self) -> str:
         """Return the node currently checked out in the working directory."""
-        return self.__cli_log_text(template='commit_id ++ "\\n"', revset="@")
+        return self.__cli_log_text(
+            template='commit_id ++ "\\n"',
+            revset='heads(@- | present(@ ~ (empty() & description(""))))',
+        )
 
     def rebase_node(self, source_node: str, dest_node: str):
         # `source_node` is a shared ancestor (eg. a public commit) that must
